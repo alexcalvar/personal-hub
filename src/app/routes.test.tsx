@@ -45,3 +45,10 @@ test('un módulo que falla no rompe la shell', async () => {
   expect(await screen.findByRole('alert')).toBeInTheDocument()
   expect(menu().getByRole('link', { name: 'Falso' })).toBeInTheDocument()
 })
+
+test.each(['/no-existe', '/finanzas/no-existe'])('muestra la 404 en %s', async (url) => {
+  renderApp(url)
+  expect(
+    await screen.findByRole('heading', { name: 'Página no encontrada' }),
+  ).toBeInTheDocument()
+})
