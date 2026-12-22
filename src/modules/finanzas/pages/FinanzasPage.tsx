@@ -1,8 +1,8 @@
 import { Route, Routes } from 'react-router'
-import { NotFound } from '../../shared/components/NotFound'
+import { NotFound } from '../../../shared/components/NotFound'
 
 // Rutas internas del módulo, relativas a /finanzas
-export default function FinanzasScreen() {
+export default function FinanzasPage() {
   return (
     <Routes>
       <Route

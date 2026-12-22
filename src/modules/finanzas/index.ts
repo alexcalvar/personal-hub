@@ -1,6 +1,6 @@
 import { Wallet } from 'lucide-react'
 import { lazy } from 'react'
-import type { HubModule } from '../../shared/modules/HubModule'
+import type { HubModule } from '../../shared/types/HubModule'
 
 export const finanzasModule: HubModule = {
   id: 'finanzas',
@@ -9,5 +9,5 @@ export const finanzasModule: HubModule = {
   path: '/finanzas',
   icon: Wallet,
   color: '#0f766e',
-  Screen: lazy(() => import('./FinanzasScreen')),
+  Screen: lazy(() => import('./pages/FinanzasPage')),
 }

@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { Wallet } from 'lucide-react'
 import { lazy, type ComponentType } from 'react'
 import { afterEach, expect, test, vi } from 'vitest'
-import type { HubModule } from '../shared/modules/HubModule'
+import type { HubModule } from '../shared/types/HubModule'
 import { renderApp } from '../test/renderApp'
 
 afterEach(() => vi.restoreAllMocks())

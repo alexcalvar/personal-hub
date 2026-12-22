@@ -2,7 +2,7 @@ import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test } from 'vitest'
 import { renderApp } from '../../test/renderApp'
-import { modules } from '../modules'
+import { modules } from '../../app/registry'
 
 const main = () => within(screen.getByRole('main'))
 

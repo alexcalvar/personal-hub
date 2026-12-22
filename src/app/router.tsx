@@ -3,9 +3,9 @@ import type { RouteObject } from 'react-router'
 import { Loading } from '../shared/components/Loading'
 import { ModuleError } from '../shared/components/ModuleError'
 import { NotFound } from '../shared/components/NotFound'
-import type { HubModule } from '../shared/modules/HubModule'
+import type { HubModule } from '../shared/types/HubModule'
 import { Layout } from './layout/Layout'
-import { HomePage } from './pages/HomePage'
+import { HomePage } from '../pages/home/HomePage'
 
 /** Recibe los módulos como parámetro para poder probar con módulos falsos. */
 export function createRoutes(modules: HubModule[]): RouteObject[] {

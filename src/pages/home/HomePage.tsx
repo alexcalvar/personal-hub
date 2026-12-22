@@ -1,8 +1,8 @@
 import { ArrowRight } from 'lucide-react'
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
-import type { HubModule } from '../../shared/modules/HubModule'
-import { comingSoon } from '../comingSoon'
+import type { HubModule } from '../../shared/types/HubModule'
+import { comingSoon } from './comingSoon'
 import { formatToday, getGreeting } from './greeting'
 import styles from './HomePage.module.css'
 

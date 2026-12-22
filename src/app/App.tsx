@@ -1,7 +1,7 @@
 import { createBrowserRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
-import { modules } from './modules'
-import { createRoutes } from './routes'
+import { modules } from './registry'
+import { createRoutes } from './router'
 
 const router = createBrowserRouter(createRoutes(modules))
 

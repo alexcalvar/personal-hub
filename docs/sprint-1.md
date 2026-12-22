@@ -12,7 +12,7 @@ Un portal navegable en el que añadir un módulo sea crear su carpeta y registra
 |---|---|---|
 | 1 | Limpiar la plantilla, `strict`, `.nvmrc`, quitar devtools | `npm run build` y `npm run lint` pasan |
 | 2 | Configurar Vitest y Testing Library | `npm test` ejecuta una prueba |
-| 3 | Contrato `HubModule`, `modules.ts` y Finanzas de relleno | El módulo cumple el tipo |
+| 3 | Contrato `HubModule`, `registry.ts` y Finanzas de relleno | El módulo cumple el tipo |
 | 4 | React Router y layout con cabecera | `/finanzas` carga de forma perezosa |
 | 5 | Página de inicio con tarjetas | Hay una tarjeta por módulo registrado |
 | 6 | Página 404 | Una URL inexistente la muestra |
