@@ -14,5 +14,6 @@ npm run dev     # http://localhost:5173
 
 ```bash
 npm run lint
+npm test
 npm run build
 ```
