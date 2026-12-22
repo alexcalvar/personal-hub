@@ -51,3 +51,8 @@ test.each(['/no-existe', '/finanzas/no-existe'])('muestra la 404 en %s', async (
     await screen.findByRole('heading', { name: 'Página no encontrada' }),
   ).toBeInTheDocument()
 })
+
+test('el módulo Calendario se abre en su ruta', async () => {
+  renderApp('/calendario')
+  expect(await screen.findByRole('heading', { name: 'Calendario' })).toBeInTheDocument()
+})

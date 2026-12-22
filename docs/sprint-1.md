@@ -14,7 +14,7 @@ Un portal navegable en el que añadir un módulo sea crear su carpeta y registra
 | 2 | Configurar Vitest y Testing Library | `npm test` ejecuta una prueba |
 | 3 | Contrato `HubModule`, `registry.ts` y Finanzas de relleno | El módulo cumple el tipo |
 | 4 | React Router y layout con cabecera | `/finanzas` carga de forma perezosa |
-| 5 | Página de inicio con tarjetas | Hay una tarjeta por módulo registrado |
+| 5 | Página de inicio con los módulos | Hay un acceso por módulo registrado |
 | 6 | Página 404 | Una URL inexistente la muestra |
 | 7 | Integración continua (GitHub Actions) | Cada PR ejecuta lint, tests y build |
 
@@ -24,10 +24,10 @@ Las pruebas de cada funcionalidad van en su mismo paso.
 
 - **Subrutas:** cada módulo gestiona sus propias rutas bajo su `path`, sin tocar la shell.
 - **Fallos de carga:** indicador "Cargando…" y un *error boundary* por módulo.
-- **Diseño:** mínimo, sin tema oscuro. Se rehará al elegir la librería de componentes.
-- **Navegación:** sin menú de módulos; se entra desde las tarjetas del inicio y la cabecera devuelve a él.
-- **Inicio:** saludo con fecha, color propio por módulo y tarjetas "Próximamente".
-- **Móvil:** adaptación básica; las tarjetas se apilan en pantallas estrechas.
+- **Diseño:** mínimo, en tema oscuro con los colores del logo. Se rehará al elegir la librería de componentes.
+- **Navegación:** sin menú de módulos; se entra desde el inicio y la cabecera devuelve a él.
+- **Inicio:** módulos Finanzas y Calendario (de relleno); logo en el centro y módulos en panal, con color propio; los futuros, atenuados como "Próximamente".
+- **Móvil:** adaptación básica; en pantallas estrechas, logo arriba y módulos debajo.
 - **Herramientas:** Node 26, CSS Modules, `lucide-react`.
 - **Idioma:** interfaz en español, código en inglés (salvo nombres de módulo).
 

@@ -6,16 +6,18 @@ import { modules } from '../../app/registry'
 
 const main = () => within(screen.getByRole('main'))
 
+const items = () =>
+  within(main().getByRole('list', { name: 'Módulos' })).getAllByRole('listitem')
+
 test('la home lista los módulos del registro', () => {
   renderApp()
   for (const { name, path } of modules) {
     expect(main().getByRole('link', { name: new RegExp(name) })).toHaveAttribute('href', path)
   }
-  const list = main().getByRole('list', { name: 'Módulos' })
-  expect(within(list).getAllByRole('listitem')).toHaveLength(modules.length)
+  expect(main().getAllByRole('link')).toHaveLength(modules.length)
 })
 
-test('una tarjeta lleva a su módulo', async () => {
+test('un módulo del círculo abre su pantalla', async () => {
   renderApp()
   await userEvent.click(main().getByRole('link', { name: /Finanzas/ }))
   expect(await screen.findByRole('heading', { name: 'Finanzas' })).toBeInTheDocument()
@@ -23,7 +25,7 @@ test('una tarjeta lleva a su módulo', async () => {
 
 test('los módulos futuros se anuncian sin enlace', () => {
   renderApp()
-  const list = main().getByRole('list', { name: 'Próximamente' })
-  expect(within(list).getByRole('heading', { name: 'Deporte' })).toBeInTheDocument()
-  expect(within(list).queryByRole('link')).not.toBeInTheDocument()
+  const sport = items().find((item) => item.textContent.includes('Deporte'))
+  expect(sport).toHaveTextContent('Próximamente')
+  expect(within(sport!).queryByRole('link')).not.toBeInTheDocument()
 })

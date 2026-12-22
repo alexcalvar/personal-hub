@@ -1,10 +1,13 @@
 :root {
-  --text: #3f3d46;
-  --text-strong: #14121a;
-  --bg: #ffffff;
-  --surface: #f6f5f8;
-  --border: #e3e1e8;
-  --accent: #6d28d9;
+  /* Tonos tomados del logo: azul muy oscuro, blanco y turquesa */
+  --text: #b6bdd1;
+  --text-strong: #f8fafc;
+  --bg: #0b1020;
+  --surface: #141a2e;
+  --border: #2a3350;
+  --accent: #2dd4cf;
+
+  color-scheme: dark;
 
   font: 16px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
@@ -13,6 +16,10 @@
 
 body {
   margin: 0;
+}
+
+a {
+  color: var(--accent);
 }
 
 h1,

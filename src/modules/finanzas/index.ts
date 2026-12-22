@@ -8,6 +8,6 @@ export const finanzasModule: HubModule = {
   description: 'Ingresos, gastos y transacciones.',
   path: '/finanzas',
   icon: Wallet,
-  color: '#0f766e',
+  color: '#2dd4bf',
   Screen: lazy(() => import('./pages/FinanzasPage')),
 }
