@@ -10,6 +10,8 @@ export interface HubModule {
   /** Ruta base, p. ej. "/finanzas". El módulo gestiona lo que cuelgue de ella. */
   path: `/${string}`
   icon: LucideIcon
+  /** Color CSS propio del módulo, usado en su tarjeta */
+  color: string
   /** Pantalla raíz; su código se descarga al visitarla por primera vez */
   Screen: LazyExoticComponent<ComponentType>
 }

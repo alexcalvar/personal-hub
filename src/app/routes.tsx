@@ -12,7 +12,7 @@ export function createRoutes(modules: HubModule[]): RouteObject[] {
   return [
     {
       path: '/',
-      element: <Layout modules={modules} />,
+      element: <Layout />,
       children: [
         { index: true, element: <HomePage modules={modules} /> },
         ...modules.map(({ id, path, Screen }) => ({

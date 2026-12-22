@@ -1,22 +1,95 @@
+.greeting {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.date {
+  margin: 0.25rem 0 2rem;
+}
+
+.date::first-letter {
+  text-transform: uppercase;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
   gap: 1rem;
+  margin: 0 0 1rem;
   padding: 0;
   list-style: none;
 }
 
 .card {
-  display: block;
+  --module-color: #6b7280;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   height: 100%;
   box-sizing: border-box;
-  padding: 1.25rem;
+  padding: 1.5rem;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 14px;
   color: inherit;
   text-decoration: none;
 }
 
-.card:hover {
-  border-color: var(--accent);
+.card h2 {
+  margin: 1rem 0 0.25rem;
+  font-size: 1.25rem;
+}
+
+.card p {
+  margin: 0 0 1rem;
+}
+
+a.card {
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+
+a.card:hover,
+a.card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--module-color);
+  box-shadow: 0 10px 24px -12px var(--module-color);
+}
+
+.icon {
+  display: inline-flex;
+  padding: 0.75rem;
+  border-radius: 12px;
+  color: var(--module-color);
+  background: color-mix(in srgb, var(--module-color) 14%, transparent);
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: auto;
+  font-weight: 600;
+  color: var(--module-color);
+}
+
+.upcoming {
+  border-style: dashed;
+  background: var(--surface);
+}
+
+.badge {
+  margin-top: auto;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: var(--border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.card {
+    transition: none;
+  }
 }
