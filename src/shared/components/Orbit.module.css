@@ -1,0 +1,153 @@
+/* Cuadrado sobre el que se colocan el logo (centro) y los módulos (alrededor) */
+.orbit {
+  position: relative;
+  width: min(36rem, 100%);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+.empty {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: absolute;
+  left: calc(50% + 37% * cos(var(--angle)));
+  top: calc(50% + 37% * sin(var(--angle)));
+  translate: -50% -50%;
+}
+
+/* El elemento señalado queda por encima, para que su descripción no se tape */
+.item:hover,
+.item:focus-within {
+  z-index: 1;
+}
+
+.node {
+  --module-color: inherit;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  width: 9rem;
+  height: 9rem;
+  border: 2px solid var(--module-color, var(--border));
+  border-radius: 50%;
+  color: var(--module-color, inherit);
+  background: var(--bg);
+  padding: 0;
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.name {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.node:is(a, button) {
+  transition:
+    scale 0.15s,
+    box-shadow 0.15s;
+}
+
+.node:is(a, button):hover,
+.node:is(a, button):focus-visible,
+.node[aria-expanded='true'] {
+  scale: 1.06;
+  box-shadow: 0 10px 24px -10px var(--module-color);
+}
+
+.upcoming {
+  border-style: dashed;
+  border-color: var(--border);
+  color: var(--text);
+  background: var(--surface);
+  cursor: default;
+}
+
+.badge {
+  font-size: 0.75rem;
+}
+
+.description {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  width: 12rem;
+  font-size: 0.85rem;
+  color: var(--text);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.node:hover .description,
+.node:focus-visible .description {
+  opacity: 1;
+}
+
+/* En pantallas estrechas el círculo no cabe: logo arriba y módulos debajo */
+@media (max-width: 640px) {
+  .orbit {
+    width: 100%;
+    aspect-ratio: auto;
+  }
+
+  .center,
+  .item {
+    position: static;
+    translate: none;
+  }
+
+  .center {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+
+  .empty {
+    display: none;
+  }
+
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3.5rem 1rem;
+    padding-bottom: 3rem;
+  }
+}
+
+/* Sin ratón no hay "hover": la descripción se muestra siempre */
+@media (hover: none), (max-width: 640px) {
+  .description {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node:is(a, button) {
+    transition: none;
+  }
+}
