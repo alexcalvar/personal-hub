@@ -10,6 +10,11 @@ npm install
 npm run dev     # http://localhost:5173
 ```
 
+## Backend de Finanzas
+
+El módulo Finanzas llama a `fintrack` en `http://localhost:8080/fintrack/api/v1`. Para usar otra URL, copiar
+`.env.example` a `.env.local`. El backend solo admite por CORS el origen `http://localhost:5173`.
+
 ## Comprobaciones
 
 ```bash
